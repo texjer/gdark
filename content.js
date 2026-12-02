@@ -30,12 +30,13 @@
   // chrome — no arbitrary sender HTML — so the whole body is swept and no
   // invert filter is needed. In the Gmail document proper, the containers
   // are the reading-pane card, the pop-up "New Message" compose dialog, and
-  // Gmail's pop-up menus (.J-M) and emoji picker (.aM7) — both can be
+  // Gmail's pop-up menus (.J-M, and the Material 3 .O68mGe-M) and emoji
+  // picker (.aM7) — all can be
   // appended to <body>, outside the card and the dialog;
   // already-dark ones are untouched because the sweep only ever dims
   // near-white backgrounds).
   const IS_CHAT = html.classList.contains('gdb-chat');
-  const CARDS = IS_CHAT ? 'body' : '.iY, .nH.Hd, .J-M, .aM7';
+  const CARDS = IS_CHAT ? 'body' : '.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M';
   // On a light Gmail theme the card isn't the only bright thing: the inbox
   // list, sidebar and toolbars are too. Then the whole document is swept, as
   // in chat. On Gmail's Dark theme this stays off and only CARDS are touched.

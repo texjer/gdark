@@ -239,8 +239,8 @@ html.gdark.gdb-chat body {
  * inverted bodies get pre-inverted values that the filter turns into the
  * same blue. Not a light blue: a sender's dark box (an OTP code on
  * #111827) inverts to a light one, and a light highlight vanished on it. */
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) ::selection,
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7)::selection,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) ::selection,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M)::selection,
 html.gdark.gdb-chat ::selection,
 html.gdark.gdb-light ::selection {
   background-color: #3b5b8f !important;
@@ -298,27 +298,27 @@ html.gdark.gdb-light .gdb-svg {
  * backgrounds get dimmed (two levels so hover/selected rows still read),
  * light ::before/::after state layers get dimmed via their host, and dark
  * text sitting on a dark background gets lightened */
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-dim,
-html.gdark :is(.J-M, .aM7).gdb-dim,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-dim,
+html.gdark :is(.J-M, .aM7, .O68mGe-M).gdb-dim,
 html.gdark.gdb-chat .gdb-dim,
 html.gdark.gdb-light .gdb-dim {
   background-color: #26262c !important;
 }
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-dim2,
-html.gdark :is(.J-M, .aM7).gdb-dim2,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-dim2,
+html.gdark :is(.J-M, .aM7, .O68mGe-M).gdb-dim2,
 html.gdark.gdb-chat .gdb-dim2,
 html.gdark.gdb-light .gdb-dim2 {
   background-color: #34343c !important;
 }
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-dim-before::before,
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-dim-after::after,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-dim-before::before,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-dim-after::after,
 html.gdark.gdb-chat .gdb-dim-before::before,
 html.gdark.gdb-chat .gdb-dim-after::after,
 html.gdark.gdb-light .gdb-dim-before::before,
 html.gdark.gdb-light .gdb-dim-after::after {
   background-color: #3f3f48 !important;
 }
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-lighten,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-lighten,
 html.gdark.gdb-chat .gdb-lighten,
 html.gdark.gdb-light .gdb-lighten {
   color: #d8d8de !important;
@@ -327,8 +327,8 @@ html.gdark.gdb-light .gdb-lighten {
  * gray (the amber "You were BCC'd" banner, warning reds, link blues) keeps
  * its hue: content.js computes the lightened value per element and hands it
  * over as --gdb-tint */
-html.gdark :is(.iY, .nH.Hd, .J-M, .aM7) .gdb-tint,
-html.gdark :is(.J-M, .aM7).gdb-tint,
+html.gdark :is(.iY, .nH.Hd, .J-M, .aM7, .O68mGe-M) .gdb-tint,
+html.gdark :is(.J-M, .aM7, .O68mGe-M).gdb-tint,
 html.gdark.gdb-chat .gdb-tint,
 html.gdark.gdb-light .gdb-tint {
   color: var(--gdb-tint) !important;
@@ -378,6 +378,38 @@ html.gdark .J-M .J-N:hover {
 }
 html.gdark .J-M .J-Kh {
   border-top-color: #3f3f48 !important;
+}
+
+/* Gmail's Material 3 pop-up menus (.O68mGe-M, e.g. a message's own ⋮ menu:
+ * Reply / Forward / Delete / Block / Report… / Print / Show original). A
+ * different component from .J-M, mounted under <body>, so neither the card
+ * rules nor the .J-M block reached it and it stayed white. Its pieces:
+ *  - the surface itself is plain #fff
+ *  - text is #001d35 / #1f1f1f on the li and its spans
+ *  - icons are gstatic gm3 nv700 PNGs (background-image on .f4 divs)
+ *  - separators are li[role=separator] painted #e1e3e1 (content-box)
+ *  - hover/focus is a #1f1f1f ::before state layer on .UTNHae at ~8%
+ *    opacity, which vanishes on dark — repainted light so hover shows */
+html.gdark .O68mGe-M {
+  background-color: #26262c !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+}
+html.gdark .O68mGe-M [role="menuitem"],
+html.gdark .O68mGe-M [role="menuitem"] * {
+  color: #e6e6eb !important;
+}
+html.gdark .O68mGe-M [role="menuitem"][aria-disabled="true"],
+html.gdark .O68mGe-M [role="menuitem"][aria-disabled="true"] * {
+  color: #6f6f7a !important;
+}
+html.gdark .O68mGe-M [role="menuitem"] .f4 {
+  filter: invert(0.8);
+}
+html.gdark .O68mGe-M [role="separator"] {
+  background-color: #3f3f48 !important;
+}
+html.gdark .O68mGe-M [role="menuitem"] .UTNHae::before {
+  background-color: #e6e6eb !important;
 }
 
 /* floating compose action shelf (toolbar + Send dock over the content

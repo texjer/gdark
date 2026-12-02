@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GDark: Dark mode for Gmail & Chat",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Darkens Gmail on any theme, including the white email pane Gmail's own dark theme leaves bright. Also Chat. Optional night schedule.",
   "icons": {
     "16": "icons/icon-16.png",
