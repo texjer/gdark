@@ -63,6 +63,17 @@
     if (light === null) return;
     lightTheme = light;
     html.classList.toggle('gdb-light', light);
+    // a picture theme keeps its photo (dimmed, see darkbox.css): people pick
+    // one to tell their mailboxes apart. Re-checked every sweep so switching
+    // to a plain theme drops the class again.
+    html.classList.toggle('gdb-picture', light && hasBackdrop());
+  }
+
+  function hasBackdrop() {
+    for (const el of document.querySelectorAll('.gdb-backdrop')) {
+      if (el.isConnected && getComputedStyle(el).backgroundImage.includes('url(')) return true;
+    }
+    return false;
   }
 
   function parseRgb(rgb) {
@@ -163,8 +174,9 @@
 
   // Icons on a light theme are near-black gstatic sprites painted as background
   // images, and a theme's picture is a big background image. Both are told
-  // apart by size: small → lighten the glyph, most of the window → drop it so
-  // the dark surface isn't a bright photo.
+  // apart by size: small → lighten the glyph, most of the window → the theme
+  // photo, which darkbox.css dims. Gmail paints it on an empty layer of its own
+  // (.yL > .wl > .a4t), so a filter there touches nothing else.
   function processImagery(el, s) {
     if (s.backgroundImage === 'none' || !s.backgroundImage.includes('url(')) return;
     if (el.classList.contains('gdb-sprite') || el.classList.contains('gdb-backdrop')) return;
@@ -172,7 +184,13 @@
     if (!r.width || !r.height) return; // hidden: can't size it yet, next sweep will
     if (r.width * r.height > innerWidth * innerHeight * 0.5) {
       el.classList.add('gdb-backdrop');
-    } else if (r.width <= 48 && r.height <= 48 && s.backgroundImage.includes('gstatic.com')) {
+      if (lightTheme) html.classList.toggle('gdb-picture', hasBackdrop());
+    } else if (
+      r.width <= 48 && r.height <= 48 && s.backgroundImage.includes('gstatic.com') &&
+      // picture themes can hand the nav Gmail's white glyphs (star_white_20dp…):
+      // already light, and inverting them turned them dark on the dark nav
+      !/_white_/.test(s.backgroundImage)
+    ) {
       el.classList.add('gdb-sprite');
     }
   }

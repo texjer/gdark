@@ -503,9 +503,26 @@ html.gdark.gdb-light .aeF,
 html.gdark.gdb-light .aeN {
   background-color: #1c1c21 !important;
 }
-html.gdark.gdb-light .gdb-backdrop {
+/* a picture theme's photo is a big background image (.gdb-backdrop). It's
+ * kept, dimmed, because people choose one to tell their mailboxes apart; only
+ * a backdrop with content of its own (never seen so far) loses its image,
+ * since a filter there would dim that content too. */
+html.gdark.gdb-light .gdb-backdrop:not(:empty) {
   background-image: none !important;
   background-color: #1c1c21 !important;
+}
+html.gdark.gdb-light .gdb-backdrop:empty {
+  filter: brightness(0.42) saturate(0.85);
+}
+/* ...and with a photo up (html.gdb-picture) the panels around the list go
+ * see-through like Gmail's own picture themes, so it shows past the side nav
+ * and the gutters; the list and the reading card stay solid. */
+html.gdark.gdb-picture .aeN,
+html.gdark.gdb-picture .aeF {
+  background-color: transparent !important;
+}
+html.gdark.gdb-picture [role="main"] {
+  background-color: rgba(28, 28, 33, 0.88) !important;
 }
 html.gdark.gdb-light .zA {
   background-color: #26262c !important;

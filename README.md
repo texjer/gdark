@@ -24,7 +24,8 @@ Changes apply instantly in open Gmail tabs.
 | `content.js` | tags already-dark emails so they aren't inverted, and sweeps the card for white chrome the static CSS missed; only runs while active |
 | `popup.html/js/css` | the toolbar popup — writes `{dark, auto, override, start, end}` to `storage.sync` |
 | `icons/` | toolbar and store icon — the original envelope-shaped M scaled to fill the box, pieced together like the whatfont-ext G: coral→blue legs, a coral→blue left diagonal, a pale→blue right diagonal, no tile; `icon.svg` and the PNGs are written by `scripts/icons.mjs` |
-| `scripts/icons.mjs` | parametric icon generator; `--sheet` renders a contact sheet of variants to `scripts/sheet.png` (uses `../vhs-label-maker`'s Playwright, or `PLAYWRIGHT=<path>`) |
+| `scripts/icons.mjs` | parametric icon generator; `--sheet` renders a contact sheet of variants to `scripts/sheet.png` (uses `../../vhs-label-maker`'s Playwright, or `PLAYWRIGHT=<path>`) |
+| `scripts/store-status.mjs` | says whether a version is still in review or live in each store (same credentials as `publish.sh`; prints no secrets) |
 | `build.sh` | zips the shippable files into `dist/gdark-<version>.zip` |
 | `store/listing.md` | AMO / Chrome Web Store listing copy and submission checklist |
 
@@ -41,7 +42,9 @@ Changes apply instantly in open Gmail tabs.
 - `content.js` also detects a light theme: dark text in the conversation rows
   (`.zA`), or a white page if no rows are showing. That sets `html.gdb-light`
   and widens the sweep from the card to the whole page, and darkbox.css paints
-  the rows' read / unread / selected states. A picture theme's image is hidden.
+  the rows' read / unread / selected states. A picture theme keeps its photo,
+  dimmed, with the side nav see-through over it (people pick one to tell
+  mailboxes apart); the list and the reading card stay solid dark.
   Gmail's Dark theme never trips it, so it keeps its own look.
 
 ## Develop / test locally
