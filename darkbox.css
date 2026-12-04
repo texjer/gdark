@@ -537,9 +537,40 @@ html.gdark.gdb-light .zA.x7 {
   background-color: #33415c !important;
 }
 html.gdark.gdb-light .gdb-sprite,
+html.gdark.gdb-light .gdb-sprite-before::before,
+html.gdark.gdb-light .gdb-sprite-after::after,
 html.gdark.gdb-light .T-KT {
   filter: invert(0.8);
 }
 html.gdark.gdb-light .T-KT.T-KT-Jp {
   filter: none;
+}
+
+/* light colour themes, the top of the page: the sweep dims <body> and the
+ * theme's colour layer to the panel grays (#26262c / #34343c) while the left
+ * rail is the card color, so the header and nav read as a lighter band; the
+ * page base goes to the card color like Gmail's own Dark theme. The search box is a 12% black tint (invisible on dark) with
+ * #202124 text, and the logo is a PNG whose gray "Gmail" lettering is part of
+ * the image, so it's swapped for Google's dark-theme lockup. */
+html.gdark.gdb-light body,
+html.gdark.gdb-light body.gdb-dim,
+html.gdark.gdb-light .yL > .wl {      /* a colour theme's full-window colour layer */
+  background-color: #1c1c21 !important;
+}
+html.gdark.gdb-light form[role="search"] {
+  background-color: #2f2f36 !important;
+}
+html.gdark.gdb-light form[role="search"] input {
+  color: #e6e6eb !important;
+}
+html.gdark.gdb-light form[role="search"] input::placeholder {
+  color: #a2a2ac !important;
+}
+html.gdark.gdb-light img[src*="logo_gmail_lockup_default"] {
+  content: url("https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_dark_2x_r7.png");
+}
+/* a label with no colour of its own (.qj.aEe.qr) is a black dot on light
+ * themes, lost on the dark nav; Gmail's Dark theme shows it light gray */
+html.gdark.gdb-light .qj.aEe.qr {
+  background-color: #a2a2ac !important;
 }

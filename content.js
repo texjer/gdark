@@ -195,6 +195,20 @@
     }
   }
 
+  // The left rail's icons (Mail, Chat, Meet) are gstatic sprites painted on the
+  // button's ::before, which no classList can reach: tag the host instead.
+  // White sprites (picture themes) are already light and stay as they are.
+  function processPseudoSprites(el) {
+    for (const [pseudo, cls] of [['::before', 'gdb-sprite-before'], ['::after', 'gdb-sprite-after']]) {
+      if (el.classList.contains(cls) || el.classList.contains('T-KT')) continue; // stars: darkbox.css inverts the host
+      const ps = getComputedStyle(el, pseudo);
+      if (ps.content === 'none' || ps.content === 'normal') continue;
+      const img = ps.backgroundImage;
+      if (!img.includes('gstatic.com') || /_white_/.test(img)) continue;
+      if (parseFloat(ps.width) <= 48 && parseFloat(ps.height) <= 48) el.classList.add(cls);
+    }
+  }
+
   // Chat and light-theme helpers ---------------------------------------------------
 
   // monochrome dark SVG icons (compose row, header buttons) are invisible
@@ -285,7 +299,10 @@
       if (el instanceof SVGSVGElement) return processSvg(el);
       processBorders(el, s);
     }
-    if (lightTheme) processImagery(el, s);
+    if (lightTheme) {
+      processImagery(el, s);
+      processPseudoSprites(el);
+    }
     if (IS_CHAT) {
       if (el.getAttribute('role') === 'textbox') processCompose(el);
       if (el.shadowRoot) adoptShadowRoot(el.shadowRoot);
@@ -305,7 +322,13 @@
       // pastel chip with its dark text reads fine on dark, and dimming it
       // throws the color away. Only gray chips (Inbox) get dimmed.
       const colorChip = c && el.closest('.ahR') && Math.max(...c) - Math.min(...c) >= 15;
-      if (c && lumOf(c) > 210 && !colorChip) {
+      // a label's colour dot (.qj.aEe, 20px) is a swatch, not a surface: dimming
+      // a pale label colour turned it charcoal on the dark nav
+      const swatch = () => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.width <= 24 && r.height <= 24;
+      };
+      if (c && lumOf(c) > 210 && !colorChip && !swatch()) {
         el.classList.add(lumOf(c) > 242 ? 'gdb-dim' : 'gdb-dim2');
         // the surface just went dark under whatever color it hands its
         // children, so lift that color here too — icons drawn with
