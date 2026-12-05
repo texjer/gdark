@@ -557,6 +557,14 @@ html.gdark.gdb-light body.gdb-dim,
 html.gdark.gdb-light .yL > .wl {      /* a colour theme's full-window colour layer */
   background-color: #1c1c21 !important;
 }
+/* ...except a real colour (html.gdb-colour, --gdb-theme read from Gmail's own
+ * .wl rule by content.js): it stays, dimmed like a photo but a little less so
+ * a yellow still reads as yellow, and gdb-picture lets it show around the
+ * panels. The layer is empty, so the filter touches nothing else. */
+html.gdark.gdb-light.gdb-colour .yL > .wl {
+  background-color: var(--gdb-theme) !important;
+  filter: brightness(0.5);
+}
 html.gdark.gdb-light form[role="search"] {
   background-color: #2f2f36 !important;
 }

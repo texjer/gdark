@@ -66,7 +66,33 @@
     // a picture theme keeps its photo (dimmed, see darkbox.css): people pick
     // one to tell their mailboxes apart. Re-checked every sweep so switching
     // to a plain theme drops the class again.
-    html.classList.toggle('gdb-picture', light && hasBackdrop());
+    // a colour theme (yellow, mint...) is kept the same way: dimmed, around
+    // the dark panels. gdb-picture opens the panels for either.
+    const colour = light && themeColour();
+    if (colour) html.style.setProperty('--gdb-theme', colour);
+    html.classList.toggle('gdb-colour', !!colour);
+    html.classList.toggle('gdb-picture', light && (hasBackdrop() || !!colour));
+  }
+
+  // The colour of Gmail's full-window theme layer, from Gmail's own `.wl`
+  // rule (the computed value is ours once darkbox.css paints over it), or
+  // null for a gray/white one such as the default theme. Gmail adds a <style>
+  // when the theme changes, so the scan reruns only when the sheet count does.
+  let themeSheets = -1, themeFound = null;
+  function themeColour() {
+    if (document.styleSheets.length === themeSheets) return themeFound;
+    themeSheets = document.styleSheets.length;
+    themeFound = null;
+    for (const sheet of document.styleSheets) {
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; } // cross-origin
+      for (const r of rules) {
+        if (r.selectorText !== '.wl' || !r.style) continue;
+        const c = parseRgb(r.style.backgroundColor);
+        if (c) themeFound = Math.max(...c) - Math.min(...c) > 30 ? `rgb(${c.join(',')})` : null;
+      }
+    }
+    return themeFound;
   }
 
   function hasBackdrop() {
